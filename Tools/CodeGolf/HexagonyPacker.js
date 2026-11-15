@@ -390,12 +390,12 @@ function compressToBase64(input){
     
 }
 
-
+let continueTest;
 function test(){
+  continueTest = true;
   console.log("Start Test(s)");
-
-  testInput("EIEIO");
-  /*
+/*
+  //testInput(""); //empty
   testInput("a");
   testInput("ab");
   testInput("abc");
@@ -488,78 +488,188 @@ function test(){
   testInput("lwfavyrkujezxdgobimqnshphctvykrlxajed");
   testInput("gxqzidncykhtlupwsfgkrvmjaoebxqkwprcyzt");
   testInput("zkwljrfqmsvgaouybihsdcepxhntkvmgycwzpxl");
-  testInput("buipmvdoytxlewhfnsgrkjzqxfecambzviekrjlg");*/
+  testInput("buipmvdoytxlewhfnsgrkjzqxfecambzviekrjlg");
+  */
+  //key chars
+  /*testInput("0");
+  testInput("1");
+  testInput("2");
+  testInput("3");
+  testInput("4");
+  testInput("5");
+  testInput("6");
+  testInput("7");
+  testInput("8");
+  testInput("9");*//*
+  //testInput(" ");
+  //testInput("\t");
+  //testInput("\n");
+  testInput("(");
+  testInput(")");
+  testInput("+");
+  testInput("-");
+  testInput("*");
+  testInput(":");
+  testInput("%");
+  testInput("~");
+  testInput(",");
+  testInput(".");
+  testInput("?");
+  testInput(";");
+  testInput("!");
+  testInput("$");
+  testInput("_");
+  testInput("|");
+  testInput("/");
+  testInput("\\");
+  testInput("<");
+  testInput(">");
+  testInput("[");
+  testInput("]");
+  testInput("#");
+  testInput("{");
+  testInput("}");
+  testInput("\"");
+  testInput("'");
+  testInput("=");
+  testInput("^");
+  testInput("&");
+  testInput("`");
+  testInput("@");*/
+/*
+  testInput("10");
+  testInput("64");//one less than A
+  testInput("65");//A
+  testInput("70");
+  testInput("75");
+  testInput("80");
+  testInput("85");
+  testInput("90");//Z
+  testInput("91");//one more than Z
+  testInput("95");
 
-
-  function testInput(input){
-    // let win = openLink(pack(input));
-    //console.log(GetAPIJson(pack(input)));
-    
-    console.log("here");
-
-let linkString = window.location.href + "#lz" + getLinkAnchor(pack(input))
-window.location.href = linkString; 
-    document.getElementById("myButton").click();
-    console.log("should be running");
-
-/* let win = window.open();
-
-  win.onload = getCodeOutput;
-  function getCodeOutput(){
-    console.log("loaded");
-    win.document.getElementById("myButton").click();
-    console.log("done");
-
-  }
-
-*/
-    function codeToSourceCode(string){
-      let codeString = pack(input);
-      let leng = codeString.length;
-      return new SourceCode(leng, codeString, codeString);
-    }
-   
-    //let Hex = new Hexagony(codeToSourceCode(input));
-
-
-
-
+  testInput("96");//one less than A
+  testInput("97");//A
  
-    //win.close();
-  }
+  testInput("122");//Z
+  testInput("123");//one more than Z
+
+
+  testInput("100");
+
+  testInput("123456789");
+  testInput("987654321");
+  testInput("9999");
+  testInput("10000");
+  testInput("65535");
+  testInput("65536");*/
+    testInput("\┏\━\━\━\┯\━\━\━\┯\━\━\━\┳\━\━\━\┯\━\━\━\┯\━\━\━\┳\━\━\━\┯\━\━\━\┯\━\━\━\┓");
+
+  testInput(`┏━━━┯━━━┯━━━┳━━━┯━━━┯━━━┳━━━┯━━━┯━━━┓
+┃   │   │   ┃   │   │   ┃   │   │   ┃
+┠───┼───┼───╂───┼───┼───╂───┼───┼───┨
+┃   │   │   ┃   │   │   ┃   │   │   ┃
+┠───┼───┼───╂───┼───┼───╂───┼───┼───┨
+┃   │   │   ┃   │   │   ┃   │   │   ┃
+┣━━━┿━━━┿━━━╋━━━┿━━━┿━━━╋━━━┿━━━┿━━━┫
+┃   │   │   ┃   │   │   ┃   │   │   ┃
+┠───┼───┼───╂───┼───┼───╂───┼───┼───┨
+┃   │   │   ┃   │   │   ┃   │   │   ┃
+┠───┼───┼───╂───┼───┼───╂───┼───┼───┨
+┃   │   │   ┃   │   │   ┃   │   │   ┃
+┣━━━┿━━━┿━━━╋━━━┿━━━┿━━━╋━━━┿━━━┿━━━┫
+┃   │   │   ┃   │   │   ┃   │   │   ┃
+┠───┼───┼───╂───┼───┼───╂───┼───┼───┨
+┃   │   │   ┃   │   │   ┃   │   │   ┃
+┠───┼───┼───╂───┼───┼───╂───┼───┼───┨
+┃   │   │   ┃   │   │   ┃   │   │   ┃
+┗━━━┷━━━┷━━━┻━━━┷━━━┷━━━┻━━━┷━━━┷━━━┛`);
+  /*
+testInput(`┏━━━┯━━━┯━━━┳━━━┯━━━┯━━━┳━━━┯━━━┯━━━┓
+┃ 2 │ 5 │ 8 ┃ 4 │ 1 │ 7 ┃ 6 │ 9 │ 3 ┃
+┠───┼───┼───╂───┼───┼───╂───┼───┼───┨
+┃ 6 │ 1 │ 7 ┃ 9 │ 2 │ 3 ┃ 8 │ 5 │ 4 ┃
+┠───┼───┼───╂───┼───┼───╂───┼───┼───┨
+┃ 9 │ 3 │ 4 ┃ 8 │ 6 │ 5 ┃ 1 │ 7 │ 2 ┃
+┣━━━┿━━━┿━━━╋━━━┿━━━┿━━━╋━━━┿━━━┿━━━┫
+┃ 3 │ 2 │ 5 ┃ 7 │ 8 │ 1 ┃ 4 │ 6 │ 9 ┃
+┠───┼───┼───╂───┼───┼───╂───┼───┼───┨
+┃ 8 │ 9 │ 6 ┃ 3 │ 5 │ 4 ┃ 2 │ 1 │ 7 ┃
+┠───┼───┼───╂───┼───┼───╂───┼───┼───┨
+┃ 7 │ 4 │ 1 ┃ 6 │ 9 │ 2 ┃ 5 │ 3 │ 8 ┃
+┣━━━┿━━━┿━━━╋━━━┿━━━┿━━━╋━━━┿━━━┿━━━┫
+┃ 4 │ 6 │ 9 ┃ 1 │ 3 │ 8 ┃ 7 │ 2 │ 5 ┃
+┠───┼───┼───╂───┼───┼───╂───┼───┼───┨
+┃ 5 │ 7 │ 3 ┃ 2 │ 4 │ 6 ┃ 9 │ 8 │ 1 ┃
+┠───┼───┼───╂───┼───┼───╂───┼───┼───┨
+┃ 1 │ 8 │ 2 ┃ 5 │ 7 │ 9 ┃ 3 │ 4 │ 6 ┃
+┗━━━┷━━━┷━━━┻━━━┷━━━┷━━━┻━━━┷━━━┷━━━┛`);*/
+
 }
+function testInput(input){
+
+  if(!continueTest)return;
+
+  document.getElementById("myStopButton").click();
+  let code = pack(input);
+  window.a(code);
+
+  //runs program
+  document.getElementById("myButton").click();
+
+  let outString = document.getElementById("outputBox").textContent;
+  console.log("code "+code+"\noutText "+outString); 
+  if(!(input ==outString)){
+    alert("test Faild\n["+input+"]\n["+outString+"]");
+    continueTest = false;
+  }
+
+}
+
 
 function run(){
 
   //input box
   let theirInputbox = document.getElementById("myInput");
+
+  theirInputbox.focus();
   console.log("their box says: "+theirInputbox.innerHTML);
   theirInputbox.value = "TEST TEST";
   theirInputbox.innerHTML = "TEST2 TEST2";
-  theirInputbox.input = "Test3 TEST3";
+  //theirInputbox.input = "Test3 TEST3";
   //theirInputbox. = "Test4 TEST4";
   theirInputbox.inputString = "Test5 TEST5";
 
-  //theirInputbox.change();
-  //theirInputbox.input();
+  //document.getElementById("app").onImportSourceCode("my thing");
 
-function getNonNullProperties(obj) {
-  const nonNullProperties = {};
-  for (const key in obj) {
-    // Ensure the property is directly on the object and not inherited
-    if (Object.prototype.hasOwnProperty.call(obj, key)) {
-      if (obj[key] !== null) {
-        nonNullProperties[key] = obj[key];
+
+  // const changeEvent = new Event('change');
+  // Dispatch the event on the textarea
+  //theirInputbox.dispatchEvent(changeEvent);
+
+  //theirInputbox.trigger('change');
+  //theirInputbox.dispatchEvent(new Event("change"));
+
+
+  //window.a("your text here");
+
+  function getNonNullProperties(obj) {
+    const nonNullProperties = {};
+    for (const key in obj) {
+      // Ensure the property is directly on the object and not inherited
+      if (Object.prototype.hasOwnProperty.call(obj, key)) {
+        if (obj[key] !== null) {
+          nonNullProperties[key] = obj[key];
+        }
       }
     }
+    return nonNullProperties;
   }
-  return nonNullProperties;
-}
-console.log(getNonNullProperties(theirInputbox));
-//theirInputbox._valueTracker//.setValue("TEST ABC");
-//theirInputbox.onchange.call();
-//document.createElement("textarea").
-//Ao.fromString("TEST4 TEST4");
+  console.log(getNonNullProperties(theirInputbox));
+  //theirInputbox._valueTracker//.setValue("TEST ABC");
+  //theirInputbox.onchange.call();
+  //document.createElement("textarea").
+  //Ao.fromString("TEST4 TEST4");
 
 
   console.log("\n\nit now says: "+theirInputbox.innerHTML);
@@ -568,20 +678,19 @@ console.log(getNonNullProperties(theirInputbox));
   let slider = document.getElementById("speedSlider");
   console.log("\n\n  slider value is : "+slider.value +"and its max is: "+ slider.max);
   slider.value = "1000"; //slider.max;
- // slider.change();
+  // slider.change();
   //slider.onSpeedSliderChanged();
   console.log("\n\n  slider value is now: "+slider.value );
 
-  //run
-  //   onPlayPause()
+  
   console.log("starting");
-  let playbtn = document.getElementById("myButton")
-  console.log(getNonNullProperties(playbtn));
+  let playbtn = document.getElementById("myButton");
+  //console.log(getNonNullProperties(playbtn));
 
   //playbtn.click();
 
    console.log("started");
- // alert(document.getElementById("outputBox").innerHTML);
+  // alert(document.getElementById("outputBox").innerHTML);
   
 
 }

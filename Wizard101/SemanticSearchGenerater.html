@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wizard101 Semantic Search Builder</title>
+  <link rel="stylesheet" href="SemanticSearchGenerater.css" />
+  <script src="SemanticSearchGenerater.js"></script>
+
+</head>
+<body>
+  <main class="page-shell">
+    <header class="page-header">
+      <span class="eyebrow">WIZARD101 DATABASE</span>
+      <h1>Semantic Search Builder</h1>
+      <p>Find the gear, creatures, pets, and spells you're looking for. Choose a few options below—no special search syntax needed.</p>
+    </header>
+
+    <section class="search-panel" aria-label="Search builder">
+      <nav class="tab" role="tablist" aria-label="Choose what to search for">
+        <button class="tablinks active" id="tab-item" role="tab" aria-selected="true" aria-controls="Item" onclick="openTab(event, 'Item')">Items</button>
+        <button class="tablinks" id="tab-mob" role="tab" aria-selected="false" aria-controls="Mob" onclick="openTab(event, 'Mob')">Mobs</button>
+        <button class="tablinks" id="tab-pet" role="tab" aria-selected="false" aria-controls="Pet" onclick="openTab(event, 'Pet')">Pets</button>
+        <button class="tablinks" id="tab-spell" role="tab" aria-selected="false" aria-controls="Spell" onclick="openTab(event, 'Spell')">Spells</button>
+      </nav>
+
+      <div id="Item" class="tabcontent" role="tabpanel" aria-labelledby="tab-item">
+        <div class="section-heading">
+          <div><span class="step-label">SEARCH TYPE 01</span><h2>Find an item</h2></div>
+          <p>Filter equipment and other item cards by the details that matter to you.</p>
+        </div>
+        <div class="form-grid">
+          <div class="field full-width">
+            <label for="item-name">Item name <span class="optional">optional</span></label>
+            <input id="item-name" type="text" placeholder="e.g. Balanceblade" autocomplete="off" />
+            <small>Enter all or part of an item's name.</small>
+          </div>
+           <div class="field">
+            <label for="mob-world">Item Card</label>
+            <input id="mob-world" list="world-options" placeholder="Start typing a Spell" />
+            <datalist id="spell-options">
+              <option value="Wizard City"></option><option value="Krokotopia"></option>
+              <option value="Marleybone"></option><option value="Mooshu"></option>
+              <option value="Dragonspyre"></option><option value="Celestia"></option>
+            </datalist>
+            <small>Choose a suggestion or type your own.</small>
+          </div>
+          <fieldset class="field">
+            <legend>Item category</legend>
+            <div class="choice-list">
+              <label class="choice"><input type="radio" name="item-category" value="Any" checked /><span>Any category</span></label>
+              <label class="choice"><input type="radio" name="item-category" value="Hat" /><span>Hat</span></label>
+              <label class="choice"><input type="radio" name="item-category" value="Wand" /><span>Wand</span></label>
+              <label class="choice"><input type="radio" name="item-category" value="Robe" /><span>Robe</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="field">
+            <legend>School</legend>
+            <div class="choice-list">
+              <label class="choice"><input type="radio" name="item-school" value="Any" checked /><span>Any school</span></label>
+              <label class="choice"><input type="radio" name="item-school" value="Fire" /><span>Fire</span></label>
+              <label class="choice"><input type="radio" name="item-school" value="Ice" /><span>Ice</span></label>
+              <label class="choice"><input type="radio" name="item-school" value="Storm" /><span>Storm</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="field full-width">
+            <legend>More options</legend>
+            <div class="choice-list horizontal">
+              <label class="choice"><input type="checkbox" id="bazaar" /><span>Can be sold in the Bazaar</span></label>
+              <label class="choice"><input type="checkbox" id="crafted" /><span>Can be crafted</span></label>
+              <label class="choice"><input type="checkbox" id="gives-card" /><span>Gives a card</span></label>
+            </div>
+          </fieldset>
+        </div>
+      </div>
+
+      <div id="Mob" class="tabcontent" role="tabpanel" aria-labelledby="tab-mob" hidden>
+        <div class="section-heading">
+          <div><span class="step-label">SEARCH TYPE 02</span><h2>Find a creature</h2></div>
+          <p>Look up enemies by name, world, or creature type.</p>
+        </div>
+        <div class="form-grid">
+          <div class="field full-width">
+            <label for="mob-name">Creature name <span class="optional">optional</span></label>
+            <input id="mob-name" type="text" placeholder="e.g. Lord Nightshade" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="mob-world">World</label>
+            <input id="mob-world" list="world-options" placeholder="Start typing a world…" />
+            <datalist id="world-options">
+              <option value="Wizard City"></option><option value="Krokotopia"></option>
+              <option value="Marleybone"></option><option value="Mooshu"></option>
+              <option value="Dragonspyre"></option><option value="Celestia"></option>
+            </datalist>
+            <small>Choose a suggestion or type your own.</small>
+          </div>
+          <fieldset class="field">
+            <legend>Creature type</legend>
+            <div class="choice-list">
+              <label class="choice"><input type="radio" name="mob-type" value="Any" checked /><span>Any type</span></label>
+              <label class="choice"><input type="radio" name="mob-type" value="Boss" /><span>Boss</span></label>
+              <label class="choice"><input type="radio" name="mob-type" value="Minion" /><span>Minion</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="field full-width">
+            <legend>Include</legend>
+            <div class="choice-list horizontal">
+              <label class="choice"><input type="checkbox" id="mob-drops" /><span>Has item drops</span></label>
+              <label class="choice"><input type="checkbox" id="mob-quest" /><span>Appears in a quest</span></label>
+            </div>
+          </fieldset>
+        </div>
+      </div>
+
+      <div id="Pet" class="tabcontent" role="tabpanel" aria-labelledby="tab-pet" hidden>
+        <div class="section-heading">
+          <div><span class="step-label">SEARCH TYPE 03</span><h2>Find a pet</h2></div>
+          <p>Search pets by name, school, and the talents they can learn.</p>
+        </div>
+        <div class="form-grid">
+          <div class="field full-width">
+            <label for="pet-name">Pet name <span class="optional">optional</span></label>
+            <input id="pet-name" type="text" placeholder="e.g. Storm Beetle" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="pet-school">School</label>
+            <input id="pet-school" list="school-options" placeholder="Choose or type a school…" />
+            <datalist id="school-options">
+              <option value="Balance"></option><option value="Death"></option><option value="Fire"></option>
+              <option value="Ice"></option><option value="Life"></option><option value="Myth"></option><option value="Storm"></option>
+            </datalist>
+          </div>
+          <fieldset class="field">
+            <legend>Pet source</legend>
+            <div class="choice-list">
+              <label class="choice"><input type="radio" name="pet-source" value="Any" checked /><span>Any source</span></label>
+              <label class="choice"><input type="radio" name="pet-source" value="Hatch" /><span>Hatching</span></label>
+              <label class="choice"><input type="radio" name="pet-source" value="Quest" /><span>Quest reward</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="field full-width">
+            <legend>Pet features</legend>
+            <div class="choice-list horizontal">
+              <label class="choice"><input type="checkbox" id="pet-maycast" /><span>Has a may-cast talent</span></label>
+              <label class="choice"><input type="checkbox" id="pet-damage" /><span>Has a damage talent</span></label>
+              <label class="choice"><input type="checkbox" id="pet-heal" /><span>Has a healing talent</span></label>
+            </div>
+          </fieldset>
+        </div>
+      </div>
+
+      <div id="Spell" class="tabcontent" role="tabpanel" aria-labelledby="tab-spell" hidden>
+        <div class="section-heading">
+          <div><span class="step-label">SEARCH TYPE 04</span><h2>Find a spell</h2></div>
+          <p>Narrow down spells by school, type, and how they are obtained.</p>
+        </div>
+        <div class="form-grid">
+          <div class="field full-width">
+            <label for="spell-name">Spell name <span class="optional">optional</span></label>
+            <input id="spell-name" type="text" placeholder="e.g. Fire Dragon" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="spell-school">School</label>
+            <input id="spell-school" list="spell-school-options" placeholder="Choose or type a school…" />
+            <datalist id="spell-school-options">
+              <option value="Balance"></option><option value="Death"></option><option value="Fire"></option>
+              <option value="Ice"></option><option value="Life"></option><option value="Myth"></option><option value="Storm"></option>
+            </datalist>
+          </div>
+          <fieldset class="field">
+            <legend>Spell type</legend>
+            <div class="choice-list">
+              <label class="choice"><input type="radio" name="spell-type" value="Any" checked /><span>Any type</span></label>
+              <label class="choice"><input type="radio" name="spell-type" value="Attack" /><span>Attack</span></label>
+              <label class="choice"><input type="radio" name="spell-type" value="Healing" /><span>Healing</span></label>
+              <label class="choice"><input type="radio" name="spell-type" value="Utility" /><span>Utility</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="field full-width">
+            <legend>Spell details</legend>
+            <div class="choice-list horizontal">
+              <label class="choice"><input type="checkbox" id="spell-trainable" /><span>Can be trained</span></label>
+              <label class="choice"><input type="checkbox" id="spell-aoe" /><span>Hits all enemies</span></label>
+              <label class="choice"><input type="checkbox" id="spell-pvp" /><span>Usable in PvP</span></label>
+            </div>
+          </fieldset>
+        </div>
+      </div>
+
+      <div class="panel-footer">
+        <span class="helper-text">Tip: Start with one or two filters. You can always narrow your search further.</span>
+        <button class="button" type="button" onclick="openSemanticSearch()">Generate search</button>
+      </div>
+      <div id="search-feedback" class="search-feedback" role="status" aria-live="polite"></div>
+    </section>
+    <footer class="page-footer">A simpler way to explore the Wizard101 database.</footer>
+  </main>
+
+ 
+</body>
+</html>

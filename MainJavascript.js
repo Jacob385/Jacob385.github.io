@@ -23,7 +23,7 @@ function goToJavaPacker(){window.location.href ="https://jacob385.github.io/Tool
 function goToHexagonyPacker(){window.location.href ="https://jacob385.github.io/Tools/CodeGolf/HexagonyPacker"}
 
 //Go to Wizard101 tools
-function goWizard101(){window.location.href ="https://jacob385.github.io/Wizard101/Wizard101Main.html"}
+function goToWizard101(){window.location.href ="https://jacob385.github.io/Wizard101/Wizard101Main.html"}
 
 //Test is string is an integer
 function isInteger( str ) {return /^-?\d+$/.test( str );}
