@@ -146,16 +146,4 @@ body {
 .search-feedback:not(:empty) { padding-top: 0; padding-bottom: 18px; }
 .page-footer { padding: 22px 0 0; color: #8e89aa; text-align: center; font-size: .78rem; }
 
-@media (max-width: 620px) {
-  body { padding: 30px 12px; }
-  .section-heading { display: block; }
-  .section-heading p { margin-top: 9px; }
-  .form-grid { grid-template-columns: 1fr; }
-  .field.full-width { grid-column: auto; }
-  .panel-footer { align-items: stretch; flex-direction: column; }
-  .button { width: 100%; }
-}
-@media (max-width: 380px) {
-  .tab { gap: 2px; padding: 7px; }
-  .tablinks { padding: 10px 4px; font-size: .85rem; }
-}
+
