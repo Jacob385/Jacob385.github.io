@@ -6,6 +6,7 @@
   <title>Wizard101 Semantic Search Builder</title>
   <link rel="stylesheet" href="SemanticSearchGenerater.css" />
   <script src="SemanticSearchGenerater.js"></script>
+  <script src="https://kit.fontawesome.com/cc4b169184.js" crossorigin="anonymous"></script>
 
 </head>
 <body>
@@ -18,57 +19,89 @@
 
     <section class="search-panel" aria-label="Search builder">
       <nav class="tab" role="tablist" aria-label="Choose what to search for">
-        <button class="tablinks active" id="tab-item" role="tab" aria-selected="true" aria-controls="Item" onclick="openTab(event, 'Item')">Items</button>
-        <button class="tablinks" id="tab-mob" role="tab" aria-selected="false" aria-controls="Mob" onclick="openTab(event, 'Mob')">Mobs</button>
+        <button class="tablinks active" id="tab-item" role="tab" aria-selected="true" aria-controls="Item" onclick="openTab(event, 'Item')">Item Card</button>
+        <!-- <button class="tablinks" id="tab-mob" role="tab" aria-selected="false" aria-controls="Mob" onclick="openTab(event, 'Mob')">Mobs</button>
         <button class="tablinks" id="tab-pet" role="tab" aria-selected="false" aria-controls="Pet" onclick="openTab(event, 'Pet')">Pets</button>
         <button class="tablinks" id="tab-spell" role="tab" aria-selected="false" aria-controls="Spell" onclick="openTab(event, 'Spell')">Spells</button>
+        -->
+        <button class="tablinks" id="tab-About" role="tab" aria-selected="false" aria-controls="About" onclick="openTab(event, 'About')">About</button>
+
+      
       </nav>
 
       <div id="Item" class="tabcontent" role="tabpanel" aria-labelledby="tab-item">
         <div class="section-heading">
-          <div><span class="step-label">SEARCH TYPE 01</span><h2>Find an item</h2></div>
-          <p>Filter equipment and other item cards by the details that matter to you.</p>
+          <div><span class="step-label">SEARCH TYPE 01</span><h2>Find a item card</h2></div>
+          <p>Filter equipment by the details that matter to you.</p>
         </div>
         <div class="form-grid">
+
+        
+
           <div class="field full-width">
-            <label for="item-name">Item name <span class="optional">optional</span></label>
-            <input id="item-name" type="text" placeholder="e.g. Balanceblade" autocomplete="off" />
-            <small>Enter all or part of an item's name.</small>
+            <label for="item-card-spell">Item Card<span class="optional">optional</span></label>
+            <input id="item-card-spell" type="text" list="spell-options" placeholder="Start typing a Spell" />
+            <datalist id="spell-options"></datalist>
+            <small>Spelling must be exact.</small>
           </div>
-           <div class="field">
-            <label for="mob-world">Item Card</label>
-            <input id="mob-world" list="world-options" placeholder="Start typing a Spell" />
-            <datalist id="spell-options">
-              <option value="Wizard City"></option><option value="Krokotopia"></option>
-              <option value="Marleybone"></option><option value="Mooshu"></option>
-              <option value="Dragonspyre"></option><option value="Celestia"></option>
-            </datalist>
-            <small>Choose a suggestion or type your own.</small>
-          </div>
+
           <fieldset class="field">
-            <legend>Item category</legend>
-            <div class="choice-list">
-              <label class="choice"><input type="radio" name="item-category" value="Any" checked /><span>Any category</span></label>
-              <label class="choice"><input type="radio" name="item-category" value="Hat" /><span>Hat</span></label>
-              <label class="choice"><input type="radio" name="item-category" value="Wand" /><span>Wand</span></label>
-              <label class="choice"><input type="radio" name="item-category" value="Robe" /><span>Robe</span></label>
+            <legend>Card Variants</legend>
+            <div class="choice-list horizontal" id="CardVariant">
+              <label class="choice"><input type="checkbox" id="allCardVariants"/><span>All</span></label>
+              <label class="choice"><input type="checkbox" id="CardVariant0" value="0" checked="true" /><span>Base</span></label>
+              <label class="choice"><input type="checkbox" id="CardVariant1" value="1"/><span>1</span></label>
+              <label class="choice"><input type="checkbox" id="CardVariant2" value="2"/><span>2</span></label>
+              <label class="choice"><input type="checkbox" id="CardVariant3" value="3"/><span>3</span></label>
+              <label class="choice"><input type="checkbox" id="CardVariant4" value="4"/><span>4</span></label>
+              <label class="choice"><input type="checkbox" id="CardVariant5" value="5"/><span>5</span></label>
             </div>
           </fieldset>
+
+          <fieldset class="field">
+            <legend>Item category</legend>
+            <div class="choice-list" id="item-category">
+              <label class="choice"><input type="checkbox" id="item-category-any" value="Any" checked /><span>Any category</span></label>
+              <label class="choice"><input type="checkbox" id="item-category-hat" value="Hat" /><span>Hat</span></label>
+              <label class="choice"><input type="checkbox" id="item-category-robe" value="Robe" /><span>Robe</span></label>
+              <label class="choice"><input type="checkbox" id="item-category-boots" value="Boots" /><span>Boots</span></label>
+              <label class="choice"><input type="checkbox" id="item-category-wand" value="Wand" /><span>Wand</span></label>
+              <label class="choice"><input type="checkbox" id="item-category-athame" value="Athame" /><span>Athame</span></label>
+              <label class="choice"><input type="checkbox" id="item-category-amulet" value="Amulet" /><span>Amulet</span></label>
+              <label class="choice"><input type="checkbox" id="item-category-ring" value="Ring" /><span>Ring</span></label>
+              <label class="choice"><input type="checkbox" id="item-category-deck" value="Deck" /><span>Deck</span></label>
+              <label class="choice"><input type="checkbox" id="item-category-jewel" value="Jewel" /><span>Jewel</span></label>
+
+              <label class="choice"><input type="checkbox" id="item-category-pet" value="Pet" /><span>Pet</span></label>
+              
+            </div>
+          </fieldset>
+
           <fieldset class="field">
             <legend>School</legend>
             <div class="choice-list">
-              <label class="choice"><input type="radio" name="item-school" value="Any" checked /><span>Any school</span></label>
-              <label class="choice"><input type="radio" name="item-school" value="Fire" /><span>Fire</span></label>
-              <label class="choice"><input type="radio" name="item-school" value="Ice" /><span>Ice</span></label>
-              <label class="choice"><input type="radio" name="item-school" value="Storm" /><span>Storm</span></label>
+              <label class="choice"><input type="radio" name="item-school" value="No" checked /><span>No Preference</span></label>
+              <label class="choice"><input type="radio" name="item-school" value="Any" /><span><i class="fa-solid fa-spiral" style="color:#6e5494"></i> Any school</span></label>
+              <label class="choice"><input type="radio" name="item-school" value="Fire" /><span><i class="fa-solid fa-fire-flame-curved" style="color:#6e5494"></i> Fire</span></label>
+              <label class="choice"><input type="radio" name="item-school" value="Ice" /><span><i class="fa-solid fa-snowflake" style="color:#6e5494"></i> Ice</span></label>
+              <label class="choice"><input type="radio" name="item-school" value="Storm" /><span><i class="fa-solid fa-bolt-lightning" style="color:#6e5494"></i> Storm</span></label>
+              <label class="choice"><input type="radio" name="item-school" value="Balance" /><span><i class="fa-solid fa-scale-balanced" style="color:#6e5494"></i> Balance</span></label>
+              <label class="choice"><input type="radio" name="item-school" value="Myth" /><span><i class="fa-solid fa-eye" style="color:#6e5494"></i> Myth</span></label>
+              <label class="choice"><input type="radio" name="item-school" value="Life" /><span><i class="fa-solid fa-leaf" style="color:#6e5494"></i> Life</span></label>
+              <label class="choice"><input type="radio" name="item-school" value="Death" /><span><i class="fa-solid fa-skull" style="color:#6e5494"></i> Death</span></label>
+
+              <small>Select gear that is USABLE by the school of your choice. For example a Storm wizard can use both "storm only" gear and "any school" gear.</small>
             </div>
           </fieldset>
-          <fieldset class="field full-width">
+
+            
+
+          <fieldset class="field">
             <legend>More options</legend>
             <div class="choice-list horizontal">
-              <label class="choice"><input type="checkbox" id="bazaar" /><span>Can be sold in the Bazaar</span></label>
+              <label class="choice"><input type="checkbox" id="bazaar" /><span>Can be bought in the Bazaar</span></label>
               <label class="choice"><input type="checkbox" id="crafted" /><span>Can be crafted</span></label>
-              <label class="choice"><input type="checkbox" id="gives-card" /><span>Gives a card</span></label>
+              <label class="choice"><input type="checkbox" id="vender" /><span>Can be bought from vender</span></label>
             </div>
           </fieldset>
         </div>
@@ -88,9 +121,9 @@
             <label for="mob-world">World</label>
             <input id="mob-world" list="world-options" placeholder="Start typing a world…" />
             <datalist id="world-options">
-              <option value="Wizard City"></option><option value="Krokotopia"></option>
+              <!--<option value="Wizard City"></option><option value="Krokotopia"></option>
               <option value="Marleybone"></option><option value="Mooshu"></option>
-              <option value="Dragonspyre"></option><option value="Celestia"></option>
+              <option value="Dragonspyre"></option><option value="Celestia"></option>-->
             </datalist>
             <small>Choose a suggestion or type your own.</small>
           </div>
@@ -112,6 +145,7 @@
         </div>
       </div>
 
+  
       <div id="Pet" class="tabcontent" role="tabpanel" aria-labelledby="tab-pet" hidden>
         <div class="section-heading">
           <div><span class="step-label">SEARCH TYPE 03</span><h2>Find a pet</h2></div>
@@ -186,6 +220,31 @@
           </fieldset>
         </div>
       </div>
+
+      <div id="About" class="tabcontent" role="tabpanel" aria-labelledby="tab-item" hidden>
+        <div class="section-heading">
+          <div><span class="step-label"></span><h2>About page</h2></div>
+          <p></p>
+        </div>
+        <div class="form-grid">
+          <fieldset class="field full-width">
+            <legend>What is this?</legend>
+            <div class="choice-list horizontal">
+              <p>Wizard101 Central offers a semantic search that lets users find wiki entries with advanced search criteria. This site aims to make using the semantic search more accessible to everyone by handling the syntax for you.</p>
+            </div>
+            <small>This is an independent project and not part of Wizard101 Central itself.</small>
+          </fieldset>
+          <fieldset class="field full-width">
+            <legend>WIP</legend>
+            <div class="choice-list horizontal">
+              <p>This site is still a work in progress. If you find anything that is broken, or you have ideas to improve it, let me know! Right now, there is just the item card tab, but I plan to add more tabs for other kinds of searches in the future. Let me know what you want to see next!</p>
+            </div>
+          </fieldset>
+        </div>
+      </div>
+   
+
+
 
       <div class="panel-footer">
         <span class="helper-text">Tip: Start with one or two filters. You can always narrow your search further.</span>

@@ -8,7 +8,9 @@
             "type": "chrome",
             "request": "launch",
             "name": "Open index.html",
-            "file": "c:\\Users\\jacob\\OneDrive\\Documents\\GitHub\\Jacob385.github.io\\index.html"
+           "url": "http://127.0.0.1:5500",
+            "webRoot": "${workspaceFolder}"
+            // "file": "c:\\Users\\jacob\\OneDrive\\Documents\\GitHub\\Jacob385.github.io\\index.html"
         },
         {
             "type": "chrome",
